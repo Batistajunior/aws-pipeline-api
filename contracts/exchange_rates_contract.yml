@@ -1,0 +1,51 @@
+dataset: silver_exchange_rates
+domain: financial_market_data
+owner: data-platform
+description: "Tabela Silver com taxas de câmbio normalizadas da API Frankfurter."
+
+source:
+  type: api
+  name: frankfurter_api
+  url: https://api.frankfurter.app/latest
+
+sla:
+  freshness: daily
+  max_delay_hours: 24
+
+schema:
+  - name: source
+    type: string
+    required: true
+  - name: base_currency
+    type: string
+    required: true
+  - name: target_currency
+    type: string
+    required: true
+  - name: exchange_rate
+    type: double
+    required: true
+  - name: reference_date
+    type: date
+    required: true
+  - name: api_ingested_at
+    type: timestamp
+    required: true
+  - name: processed_at
+    type: timestamp
+    required: true
+
+quality_rules:
+  - column: base_currency
+    rule: not_null
+  - column: target_currency
+    rule: not_null
+  - column: exchange_rate
+    rule: greater_than_zero
+  - column: reference_date
+    rule: not_null
+
+consumers:
+  - analytics
+  - mlops
+  - api-products

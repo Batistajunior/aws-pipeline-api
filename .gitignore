@@ -1,0 +1,16 @@
+﻿.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+project.zip
+response.json
+event.json
+*policy.json
+build/
+.terraform/
+*.tfstate
+*.tfstate.backup
+.DS_Store
+infra/terraform/terraform.tfvars

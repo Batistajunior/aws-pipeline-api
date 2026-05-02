@@ -1,0 +1,11 @@
+aws_region = "us-east-1"
+
+project_name = "serasa-data-platform"
+environment  = "dev"
+
+raw_bucket_name            = "serasa-data-platform-raw-dev-123456"
+curated_bucket_name        = "serasa-data-platform-curated-dev-123456"
+athena_results_bucket_name = "serasa-data-platform-athena-results-dev-123456"
+
+glue_database_name   = "serasa_lakehouse"
+dynamodb_table_name  = "exchange_rates_gold"
